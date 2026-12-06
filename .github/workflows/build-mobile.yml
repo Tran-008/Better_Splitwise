@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   build-android-apk:
     runs-on: ubuntu-latest
@@ -52,3 +55,29 @@ jobs:
         with:
           name: better-splitwise-unsigned-ipa
           path: ios/App/build/BetterSplitwise-unsigned.ipa
+
+  publish-release:
+    needs: [build-android-apk, build-ios-ipa]
+    if: ${{ always() && (needs.build-android-apk.result == 'success' || needs.build-ios-ipa.result == 'success') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Built Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Rename APK for Release
+        run: |
+          if [ -f release-assets/app-debug.apk ]; then
+            mv release-assets/app-debug.apk release-assets/BetterSplitwise.apk
+          fi
+          ls -la release-assets
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Better Splitwise v1.0.${{ github.run_number }}
+          generate_release_notes: true
+          files: |
+            release-assets/*.apk
+            release-assets/*.ipa
