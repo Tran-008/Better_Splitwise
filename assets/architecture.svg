@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 320" width="1100" height="320" role="img" aria-label="Better Splitwise Architecture">
+  <defs>
+    <linearGradient id="bgA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b12"/>
+      <stop offset="100%" stop-color="#0a161c"/>
+    </linearGradient>
+    <style>
+      .h { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 700; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      @keyframes flow { to { stroke-dashoffset: -36; } }
+      .pipe { stroke-dasharray: 6 6; animation: flow 1.5s linear infinite; }
+    </style>
+  </defs>
+  <rect width="1100" height="320" rx="16" fill="url(#bgA)" stroke="#1e293b"/>
+  <text x="36" y="38" class="m" font-size="12" fill="#2dd4bf" letter-spacing="1.5">SYSTEM ARCHITECTURE // ONE CODEBASE → THREE TARGETS</text>
+
+  <!-- Column 1: Clients -->
+  <g transform="translate(36, 66)">
+    <rect width="220" height="214" rx="12" fill="#0d1520" stroke="#1e293b"/>
+    <text x="16" y="28" class="m" font-size="11" fill="#38bdf8">1. CLIENT SURFACES</text>
+    <rect x="16" y="44" width="188" height="44" rx="8" fill="#111c2b" stroke="#253449"/>
+    <text x="28" y="64" class="h" font-size="13" fill="#f1f5f9">React 19 + Vite 6 PWA</text>
+    <text x="28" y="80" class="m" font-size="10.5" fill="#94a3b8">Offline SW · Vercel</text>
+    <rect x="16" y="98" width="188" height="44" rx="8" fill="#111c2b" stroke="#253449"/>
+    <text x="28" y="118" class="h" font-size="13" fill="#f1f5f9">Capacitor Android</text>
+    <text x="28" y="134" class="m" font-size="10.5" fill="#34d399">CI APK Release Workflow</text>
+    <rect x="16" y="152" width="188" height="44" rx="8" fill="#111c2b" stroke="#253449"/>
+    <text x="28" y="172" class="h" font-size="13" fill="#f1f5f9">Capacitor iOS</text>
+    <text x="28" y="188" class="m" font-size="10.5" fill="#7dd3fc">macOS Unsigned IPA Build</text>
+  </g>
+
+  <path class="pipe" d="M 260 173 L 308 173" fill="none" stroke="#2dd4bf" stroke-width="2.2"/>
+
+  <!-- Column 2: Engine -->
+  <g transform="translate(312, 66)">
+    <rect width="238" height="214" rx="12" fill="#0b1919" stroke="#134e4a"/>
+    <text x="16" y="28" class="m" font-size="11" fill="#2dd4bf">2. INTEGER-PAISE ENGINE</text>
+    <rect x="16" y="44" width="206" height="44" rx="8" fill="#0f2424" stroke="#1e4946"/>
+    <text x="28" y="64" class="h" font-size="13" fill="#f1f5f9">money.ts &amp; balances.ts</text>
+    <text x="28" y="80" class="m" font-size="10.5" fill="#5eead4">Exact Paise · Debt Graph</text>
+    <rect x="16" y="98" width="206" height="44" rx="8" fill="#0f2424" stroke="#1e4946"/>
+    <text x="28" y="118" class="h" font-size="13" fill="#f1f5f9">analytics.ts</text>
+    <text x="28" y="134" class="m" font-size="10.5" fill="#94a3b8">Own Spend vs Fronted</text>
+    <rect x="16" y="152" width="206" height="44" rx="8" fill="#0f2424" stroke="#1e4946"/>
+    <text x="28" y="172" class="h" font-size="13" fill="#f1f5f9">csv.ts (Formula-Safe)</text>
+    <text x="28" y="188" class="m" font-size="10.5" fill="#94a3b8">CSV Injection Escaping</text>
+  </g>
+
+  <path class="pipe" d="M 554 173 L 602 173" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+
+  <!-- Column 3: Security & UPI -->
+  <g transform="translate(606, 66)">
+    <rect width="220" height="214" rx="12" fill="#111424" stroke="#312e81"/>
+    <text x="16" y="28" class="m" font-size="11" fill="#a78bfa">3. SECURITY &amp; UPI</text>
+    <rect x="16" y="44" width="188" height="72" rx="8" fill="#171a2e" stroke="#3730a3"/>
+    <text x="28" y="66" class="h" font-size="13" fill="#f1f5f9">NPCI UPI URI Builder</text>
+    <text x="28" y="84" class="m" font-size="10.5" fill="#c4b5fd">Strict VPA Regex Guard</text>
+    <text x="28" y="100" class="m" font-size="10.5" fill="#94a3b8">QR + Intent Deep Link</text>
+    <rect x="16" y="126" width="188" height="70" rx="8" fill="#171a2e" stroke="#3730a3"/>
+    <text x="28" y="148" class="h" font-size="13" fill="#f1f5f9">Input Sanitization</text>
+    <text x="28" y="166" class="m" font-size="10.5" fill="#94a3b8">SAFE_INTEGER Bounds</text>
+    <text x="28" y="182" class="m" font-size="10.5" fill="#94a3b8">Revertible Settlements</text>
+  </g>
+
+  <path class="pipe" d="M 830 173 L 878 173" fill="none" stroke="#10b981" stroke-width="2.2"/>
+
+  <!-- Column 4: Storage -->
+  <g transform="translate(882, 66)">
+    <rect width="182" height="214" rx="12" fill="#0d1715" stroke="#14532d"/>
+    <text x="16" y="28" class="m" font-size="11" fill="#34d399">4. STORAGE</text>
+    <rect x="16" y="44" width="150" height="72" rx="8" fill="#11211c" stroke="#166534"/>
+    <text x="26" y="66" class="h" font-size="13" fill="#f1f5f9">Offline Local</text>
+    <text x="26" y="84" class="m" font-size="10.5" fill="#86efac">adapter.ts</text>
+    <text x="26" y="100" class="m" font-size="10.5" fill="#94a3b8">Zero-Account Mode</text>
+    <rect x="16" y="126" width="150" height="70" rx="8" fill="#11211c" stroke="#166534"/>
+    <text x="26" y="148" class="h" font-size="13" fill="#f1f5f9">Supabase RLS</text>
+    <text x="26" y="166" class="m" font-size="10.5" fill="#86efac">BIGINT Postgres</text>
+    <text x="26" y="182" class="m" font-size="10.5" fill="#94a3b8">is_group_member()</text>
+  </g>
+</svg>

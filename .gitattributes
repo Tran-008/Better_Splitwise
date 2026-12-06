@@ -1,0 +1,4 @@
+# Keep GitHub Linguist focused on TypeScript/React source rather than generated Capacitor native shells
+android/** linguist-vendored
+ios/** linguist-vendored
+dist/** linguist-generated=true
