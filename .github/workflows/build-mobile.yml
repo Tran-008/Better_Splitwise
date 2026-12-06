@@ -1,0 +1,54 @@
+name: Build Android APK & iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci || npm install
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Build Debug APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: better-splitwise-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+  build-ios-ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci || npm install
+      - run: npm run build
+      - run: npx cap sync ios
+      - name: Ensure CocoaPods Installed
+        working-directory: ios/App
+        run: pod install
+      - name: Archive & Export Unsigned IPA
+        working-directory: ios/App
+        run: |
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" archive -archivePath build/App.xcarchive
+          mkdir -p build/Payload
+          cp -R build/App.xcarchive/Products/Applications/App.app build/Payload/
+          cd build && zip -r BetterSplitwise-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: better-splitwise-unsigned-ipa
+          path: ios/App/build/BetterSplitwise-unsigned.ipa

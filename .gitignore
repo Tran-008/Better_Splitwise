@@ -1,0 +1,34 @@
+# Dependencies (restored automatically via package.json & package-lock.json)
+node_modules/
+
+# Production web build & Capacitor sync outputs
+dist/
+dist-ssr/
+
+# Vercel local CLI state
+.vercel/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & OS junk
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor / IDE caches
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# TypeScript incremental cache
+*.tsbuildinfo
